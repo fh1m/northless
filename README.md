@@ -46,7 +46,7 @@ If the compass chip comes loose, the pod reports its heading as `nan`: *not a nu
 
 But web pages can't read `nan`. The browser threw away the whole message, position and all, and the map froze. **One loose wire on the compass, and you lose the map.** The map had done nothing wrong.
 
-I found that by writing a pod whose compass falls off on request:
+It turned up because of a pretend pod whose compass falls off on request:
 
 ```bash
 python3 pretend_pod.py --broken-compass
@@ -56,6 +56,7 @@ Now a missing sense arrives as "nothing here", and the rest carry on. There's a 
 
 ## How far I got
 
+- **Who did what.** The pod and the station are mine. `pretend_pod.py`, that bug, and the repairs to the page were a coding agent (Claude), in December 2026.
 - **Working:** the first pod (`firmware/sensor_pod_v1`), with a real satellite fix, and the station.
 - **Written, not proven:** `firmware/northless_pod`, which sends a camera down the same cable.
 - **Not started:** the clever part. The four boxes along the bottom say *not wired*, and they aren't. Finding your way by camera and by counting steps is the whole point, and I haven't got there yet.
