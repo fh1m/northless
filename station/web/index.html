@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Northless</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Spline+Sans+Mono:wght@400;600&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bench">
+    <header class="mast">
+      <div class="wordmark">
+        <span class="glyph" aria-hidden="true"></span>
+        <h1>Northless</h1>
+        <p>a bench for finding your way without GPS</p>
+      </div>
+      <dl class="hud" id="hud">
+        <div><dt>link</dt><dd id="hud-link">down</dd></div>
+        <div><dt>age</dt><dd id="hud-age">—</dd></div>
+        <div><dt>hz</dt><dd id="hud-hz">—</dd></div>
+        <div><dt>drops</dt><dd id="hud-drops">—</dd></div>
+        <div><dt>sats</dt><dd id="hud-sats">—</dd></div>
+        <div><dt>fix</dt><dd id="hud-fix" class="denied">denied</dd></div>
+      </dl>
+    </header>
+
+    <main class="grid">
+      <section class="finder pane" aria-label="Camera finder">
+        <header>
+          <h2>Finder</h2>
+          <span id="cam-meta">no camera</span>
+        </header>
+        <div class="glass">
+          <img id="finder" alt="Downward camera" />
+          <p id="cam-empty">No camera on this cable yet.</p>
+        </div>
+      </section>
+
+      <section class="chart-table pane" aria-label="Live map">
+        <header>
+          <h2>Chart table</h2>
+          <label class="ghost"><input type="checkbox" id="smooth" /> display smooth</label>
+        </header>
+        <div id="map"></div>
+        <p class="fixline" id="fixline">waiting for satellites</p>
+      </section>
+
+      <section class="compass pane" aria-label="Attitude">
+        <header><h2>Rose</h2><span id="yaw-src">yaw from imu</span></header>
+        <canvas id="rose" width="360" height="280"></canvas>
+      </section>
+
+      <section class="strips pane" aria-label="Strip charts">
+        <header><h2>Strips</h2><span>last 45 s <b class="gold">roll</b><b class="teal">pitch</b><b class="paper">heading</b></span><span>last 45 s <b class="gold">height, m</b></span></header>
+        <div class="plots"><div id="plot-imu"></div><div id="plot-baro"></div></div>
+      </section>
+    </main>
+
+    <footer class="bays">
+      <article class="bay"><h3>VIO</h3><p>not wired</p></article>
+      <article class="bay"><h3>Optical flow</h3><p>not wired</p></article>
+      <article class="bay"><h3>Dead reckoning</h3><p>not wired</p></article>
+      <article class="bay"><h3>Control</h3><p>not wired</p></article>
+    </footer>
+  </div>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/uplot@1.6.31/dist/uPlot.iife.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/uplot@1.6.31/dist/uPlot.min.css" />
+  <script src="/static/app.js"></script>
+</body>
+</html>

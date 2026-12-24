@@ -1,0 +1,22 @@
+[project]
+name = "northless-station"
+version = "0.1.0"
+description = "Northless research station: mailbox telemetry + live bench UI"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "pyserial>=3.5",
+  "opencv-python-headless>=4.10.0",
+]
+
+[project.scripts]
+northless = "northless_station.app:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["northless_station*"]

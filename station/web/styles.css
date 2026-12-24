@@ -1,0 +1,186 @@
+:root {
+  --abyss: #071018;
+  --steel: #1c2a32;
+  --paper: #d9d2c5;
+  --gold: #e3c56e;
+  --teal: #4f7d86;
+  --fault: #c45c4a;
+  --ink: #9aa8a4;
+  --rule: color-mix(in srgb, var(--paper) 18%, transparent);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--abyss);
+  color: var(--paper);
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+h1, h2, h3 {
+  font-family: Syne, sans-serif;
+  font-weight: 700;
+  margin: 0;
+}
+h1 { font-size: 1.85rem; letter-spacing: -0.03em; }
+h2 { font-size: 0.95rem; font-weight: 600; }
+h3 { font-size: 0.85rem; }
+
+.bench {
+  height: 100vh;
+  min-height: 700px;
+  padding: 1.1rem 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background:
+    radial-gradient(1200px 500px at 70% -10%, color-mix(in srgb, var(--teal) 18%, transparent), transparent 60%),
+    var(--abyss);
+}
+
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.7rem;
+}
+.wordmark h1 { display: inline-block; }
+.wordmark p {
+  margin: 0.1rem 0 0;
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+.glyph {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.45rem;
+  border: 1.5px solid var(--teal);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 35%, transparent);
+  vertical-align: 2px;
+}
+.hud {
+  display: flex;
+  gap: 1.1rem;
+  margin: 0;
+}
+.hud div { min-width: 3.6rem; }
+.hud dt {
+  font-size: 0.72rem;
+  color: var(--ink);
+  font-weight: 400;
+}
+.hud dd {
+  margin: 0;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.95rem;
+}
+.hud dd.denied { color: var(--teal); }
+.hud dd.lock { color: var(--gold); }
+.hud dd.fault { color: var(--fault); }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(420px, 1.6fr);
+  grid-template-rows: minmax(0, 0.8fr) minmax(0, 1fr) 172px;
+  gap: 0.75rem;
+  flex: 1;
+  min-height: 0;
+}
+.pane {
+  background: color-mix(in srgb, var(--steel) 78%, black);
+  border: 1px solid var(--rule);
+  padding: 0.55rem 0.65rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.pane header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+.chart-table { grid-column: 2; grid-row: 1 / span 2; }
+#map { flex: 1; min-height: 0; }
+.fixline {
+  margin: 0.35rem 0 0;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+
+.glass {
+  position: relative;
+  flex: 1;
+  background: #05080c;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--paper) 12%, transparent);
+}
+.glass img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.05);
+  display: none;
+}
+.glass img.live { display: block; }
+.glass p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  color: var(--ink);
+}
+.glass.has-feed p { display: none; }
+
+#rose { width: 100%; height: 0; flex: 1; object-fit: contain; }
+
+.strips { grid-column: 1 / -1; }
+.plots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; min-width: 0; }
+#plot-imu, #plot-baro { min-width: 0; overflow: hidden; }
+.strips b { font-weight: 400; margin-left: 0.7rem; }
+.gold { color: var(--gold); }
+.teal { color: #6fa9b4; }
+.paper { color: var(--paper); }
+
+.ghost { color: var(--ink); font-size: 0.78rem; }
+.ghost input { accent-color: var(--gold); }
+
+.bays {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+}
+.bay {
+  border: 1px dashed color-mix(in srgb, var(--teal) 45%, transparent);
+  padding: 0.55rem 0.7rem;
+  color: var(--ink);
+}
+.bay p { margin: 0.15rem 0 0; font-size: 0.8rem; }
+
+.maplibregl-ctrl-attrib { font-size: 10px; }
+
+@media (max-width: 980px) {
+  .bench { height: auto; }
+  #map { min-height: 320px; }
+  .grid, .bays, .plots { grid-template-columns: 1fr; }
+  .grid { grid-template-rows: none; }
+  .finder, .compass { min-height: 260px; }
+  .chart-table { grid-column: auto; grid-row: auto; min-height: 360px; }
+  .mast { flex-direction: column; align-items: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
