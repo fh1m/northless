@@ -56,7 +56,7 @@ Now a missing sense arrives as "nothing here", and the rest carry on. There's a 
 
 ## How far I got
 
-- **Who did what.** The pod and the station are mine. `pretend_pod.py`, that bug, and the repairs to the page were a coding agent (Claude), in December 2026.
+- **Who did what.** The pod and the station are mine. `pretend_pod.py`, that bug, and the repairs to the page were a coding agent, in December 2026.
 - **Working:** the first pod (`firmware/sensor_pod_v1`), with a real satellite fix, and the station.
 - **Written, not proven:** `firmware/northless_pod`, which sends a camera down the same cable.
 - **Not started:** the clever part. The four boxes along the bottom say *not wired*, and they aren't. Finding your way by camera and by counting steps is the whole point, and I haven't got there yet.
